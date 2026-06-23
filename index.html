@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لمسة زمانك | Luxury Hair & Beauty Studio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans) & Amiri (Arabic Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#F9F6F0',
+                        beige: '#E5DDCB',
+                        luxuryBrown: '#5A4A42',
+                        goldAccent: '#C5A880'
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Amiri', 'serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .lang-en [data-lang="ar"], .lang-ar [data-lang="en"] { display: none; }
+        .bg-blur { backdrop-filter: blur(8px); }
+    </style>
+</head>
+<body class="bg-cream text-luxuryBrown font-sans antialiased lang-ar">
+
+    <!-- GLOBAL LANGUAGE SWITCHER FLOATER (HEADER COMPATIBLE) -->
+    <div class="fixed top-4 left-4 z-50">
+        <button onclick="toggleLanguage()" class="bg-luxuryBrown text-cream px-4 py-2 rounded-full border border-beige tracking-wider text-xs font-semibold uppercase hover:bg-goldAccent transition duration-300 shadow-md">
+            <span data-lang="ar">English</span>
+            <span data-lang="en">العربية</span>
+        </button>
+    </div>
+
+    <!-- 1. HERO SECTION -->
+    <header id="home" class="relative min-h-screen flex flex-col justify-between items-center text-center bg-cover bg-center px-4" style="background-image: linear-gradient(rgba(40, 30, 25, 0.55), rgba(40, 30, 25, 0.75)), url('IMG_9225.jpeg');">
+        <!-- Centered Logo Top -->
+        <div class="pt-12 animate-fade-in">
+            <img src="13B6B33E-5534-466F-8601-FBFECF1C4883.jpeg" alt="لمسة زمانك Logo" class="h-28 md:h-36 mx-auto object-contain rounded-full border border-beige/30 p-1 bg-cream/10 backdrop-blur-sm">
+        </div>
+
+        <!-- Hero Content -->
+        <div class="max-w-4xl mx-auto my-auto text-white space-y-6">
+            <h1 class="font-serif text-4xl md:text-7xl tracking-wide uppercase leading-tight">
+                <span data-lang="ar">لمسة زمانك</span>
+                <span data-lang="en">THE STUDIO BY ALEX</span>
+            </h1>
+            <p class="font-sans text-xs md:text-sm tracking-[0.3em] text-beige font-light uppercase">
+                <span data-lang="ar">شعر . جمال . تحول متكامل</span>
+                <span data-lang="en">HAIR. BEAUTY. TRANSFORMATION.</span>
+            </p>
+            <div class="pt-6">
+                <a href="https://wa.me/966564330019" target="_blank" class="inline-block bg-transparent border border-beige text-beige hover:bg-beige hover:text-luxuryBrown transition-all duration-300 font-serif text-sm tracking-widest px-8 py-3.5 uppercase rounded-none">
+                    <span data-lang="ar">احجزي موعدك الآن</span>
+                    <span data-lang="en">BOOK AN APPOINTMENT</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Down Arrow Indicator -->
+        <div class="pb-8 text-beige animate-bounce">
+            <a href="#about"><i class="fa-solid fa-chevron-down text-lg"></i></a>
+        </div>
+    </header>
+
+    <!-- 2. NAVIGATION BAR (Sticky/Floating) -->
+    <nav class="sticky top-0 z-40 bg-cream/95 border-b border-beige/40 bg-blur shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Navigation Links -->
+            <div class="hidden md:flex items-center space-x-8 space-x-reverse font-serif text-sm tracking-wide">
+                <a href="#home" class="hover:text-goldAccent transition-colors"><span data-lang="ar">الرئيسية</span><span data-lang="en">Home</span></a>
+                <a href="#about" class="hover:text-goldAccent transition-colors"><span data-lang="ar">من نحن</span><span data-lang="en">About Us</span></a>
+                <a href="#services" class="hover:text-goldAccent transition-colors"><span data-lang="ar">الخدمات</span><span data-lang="en">Services</span></a>
+                <a href="#testimonials" class="hover:text-goldAccent transition-colors"><span data-lang="ar">رأي عميلاتنا</span><span data-lang="en">Testimonials</span></a>
+                <a href="#contact" class="hover:text-goldAccent transition-colors"><span data-lang="ar">تواصل معنا</span><span data-lang="en">Contact</span></a>
+            </div>
+
+            <!-- Mobile Nav Toggle button -->
+            <div class="md:hidden">
+                <button onclick="toggleMobileMenu()" class="text-luxuryBrown focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Dedicated Contact Accent Button -->
+            <div>
+                <a href="https://wa.me/966564330019" target="_blank" class="bg-luxuryBrown text-cream hover:bg-goldAccent transition-colors text-xs uppercase px-5 py-2.5 font-medium tracking-wider">
+                    <span data-lang="ar">تواصل معنا</span>
+                    <span data-lang="en">Contact Us</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Container -->
+        <div id="mobileMenu" class="hidden md:hidden bg-cream border-t border-beige/40 px-6 py-4 space-y-3 font-serif">
+            <a href="#home" class="block py-1 hover:text-goldAccent" onclick="toggleMobileMenu()"><span data-lang="ar">الرئيسية</span><span data-lang="en">Home</span></a>
+            <a href="#about" class="block py-1 hover:text-goldAccent" onclick="toggleMobileMenu()"><span data-lang="ar">من نحن</span><span data-lang="en">About Us</span></a>
+            <a href="#services" class="block py-1 hover:text-goldAccent" onclick="toggleMobileMenu()"><span data-lang="ar">الخدمات</span><span data-lang="en">Services</span></a>
+            <a href="#testimonials" class="block py-1 hover:text-goldAccent" onclick="toggleMobileMenu()"><span data-lang="ar">رأي عميلاتنا</span><span data-lang="en">Testimonials</span></a>
+            <a href="#contact" class="block py-1 hover:text-goldAccent" onclick="toggleMobileMenu()"><span data-lang="ar">تواصل معنا</span><span data-lang="en">Contact</span></a>
+        </div>
+    </nav>
+
+    <!-- 3. ABOUT US SECTION -->
+    <section id="about" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Left Grid Elements (Text Content) -->
+            <div class="lg:col-span-5 space-y-6">
+                <span class="text-xs uppercase tracking-[0.2em] text-goldAccent font-semibold block">
+                    <span data-lang="ar">قصتنا الحرفية</span>
+                    <span data-lang="en">OUR PHILOSOPHY</span>
+                </span>
+                <h2 class="font-serif text-3xl md:text-5xl leading-tight text-luxuryBrown">
+                    WHERE EXPERTISE MEETS ARTISTRY
+                </h2>
+                <div class="w-16 h-[1px] bg-goldAccent my-4"></div>
+                <p class="text-sm text-luxuryBrown/80 leading-relaxed max-w-md font-light">
+                    <span data-lang="ar">في صالون "لمسة زمانك"، لا نقدم مجرد خدمات تجميلية، بل ننسج تجربة متكاملة من الفخامة لتبرز جمالك الطبيعي الفريد. نجمع بين الخبرة الطويلة واللمسة الفنية المبتكرة لنهتم بأدق تفاصيل إطلالتك في بيئة دافئة ومرحبة تمنحك الراحة المطلقة.</span>
+                    <span data-lang="en">At "لمسة زمانك", we do not simply offer beauty treatments; we design a holistic luxurious experience tailored to enhance your innate elegance. Combining industry-defining mastery with visionary artistry, we focus on every nuance of your style inside a serene aesthetic haven.</span>
+                </p>
+            </div>
+            <!-- Right Grid Elements (Image Gallery Showcase) -->
+            <div class="lg:col-span-7 grid grid-cols-3 gap-3">
+                <div class="overflow-hidden bg-beige aspect-[3/4]">
+                    <img src="IMG_9231.jpeg" alt="Salon Interior Angle 1" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700 ease-in-out transform hover:scale-105">
+                </div>
+                <div class="overflow-hidden bg-beige aspect-[3/4] translate-y-6">
+                    <img src="IMG_9233.jpeg" alt="Salon Interior Angle 2" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700 ease-in-out transform hover:scale-105">
+                </div>
+                <div class="overflow-hidden bg-beige aspect-[3/4]">
+                    <img src="IMG_9226.jpeg" alt="Salon Reception" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700 ease-in-out transform hover:scale-105">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. INTERACTIVE SERVICES SECTION -->
+    <section id="services" class="py-24 bg-white px-6 border-y border-beige/40">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center space-y-4 mb-16">
+                <span class="text-xs uppercase tracking-[0.2em] text-goldAccent font-semibold block">
+                    <span data-lang="ar">قائمة الأسعار الفاخرة</span>
+                    <span data-lang="en">The Atelier Treatment Menu</span>
+                </span>
+                <h2 class="font-serif text-3xl md:text-5xl text-luxuryBrown">
+                    <span data-lang="ar">الخدمات الاستثنائية</span>
+                    <span data-lang="en">Our Premium Services</span>
+                </h2>
+                <div class="w-24 h-[1px] bg-goldAccent mx-auto"></div>
+            </div>
+
+            <!-- Price List Grid Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                
+                <!-- Category 1: Hand, Foot, and Nail Care -->
+                <div class="space-y-6">
+                    <h3 class="font-serif text-xl border-b border-beige pb-2 text-goldAccent">
+                        <span data-lang="ar">قسم العناية باليدين، القدمين والأظافر</span>
+                        <span data-lang="en">Hand, Foot, & Nail Care</span>
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">باديكير أو مانيكير</span><span data-lang="en">Manicure or Pedicure</span></p><span class="font-serif text-sm">58 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">تركيب أظافر لليدين أو القدمين</span><span data-lang="en">Nail Extensions for Hands/Feet</span></p><span class="font-serif text-sm">58 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">فرنش لليدين أو القدمين</span><span data-lang="en">French Manicure for Hands/Feet</span></p><span class="font-serif text-sm">23 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">لون واحد لليدين أو القدمين</span><span data-lang="en">Single Color Polish for Hands/Feet</span></p><span class="font-serif text-sm">12 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">برافين يدين</span><span data-lang="en">Paraffin Hand Treatment</span></p><span class="font-serif text-sm">58 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">برافين قدمين</span><span data-lang="en">Paraffin Foot Treatment</span></p><span class="font-serif text-sm">58 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">واكس نصف يد أو قدم</span><span data-lang="en">Half Hand or Foot Waxing</span></p><span class="font-serif text-sm">58 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">حلاوة نصف يد أو قدم</span><span data-lang="en">Half Hand or Foot Sugaring</span></p><span class="font-serif text-sm">58 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">برد وتلوين أظافر</span><span data-lang="en">Nail Polishing & Shaping</span></p><span class="font-serif text-sm">15 SAR</span></div>
+                    </div>
+                </div>
+
+                <!-- Category 2: Hair Treatments -->
+                <div class="space-y-6">
+                    <h3 class="font-serif text-xl border-b border-beige pb-2 text-goldAccent">
+                        <span data-lang="ar">قسم علاجات الشعر</span>
+                        <span data-lang="en">Hair Treatments</span>
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">علاج الشعر بالكولاجين يبدأ من</span><span data-lang="en">Collagen Hair Treatment starts from</span></p><span class="font-serif text-sm">575 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">علاج الشعر بالبروتين يبدأ من</span><span data-lang="en">Protein Hair Treatment starts from</span></p><span class="font-serif text-sm">460 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">علاج الشعر بالبوتوكس يبدأ من</span><span data-lang="en">Botox Hair Treatment starts from</span></p><span class="font-serif text-sm">345 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">جلسة فيلر للشعر تبدأ من</span><span data-lang="en">Hair Filler Session starts from</span></p><span class="font-serif text-sm">115 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">جلسة ترميم للشعر تبدأ من</span><span data-lang="en">Hair Restoration Session starts from</span></p><span class="font-serif text-sm">115 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">جلسة ترطيب للشعر تبدأ من</span><span data-lang="en">Hair Moisturizing Session starts from</span></p><span class="font-serif text-sm">58 SAR</span></div>
+                    </div>
+                </div>
+
+                <!-- Category 3: Hair Styling Section -->
+                <div class="space-y-6">
+                    <h3 class="font-serif text-xl border-b border-beige pb-2 text-goldAccent">
+                        <span data-lang="ar">قسم تصفيف وقص الشعر</span>
+                        <span data-lang="en">Hair Styling & Haircuts</span>
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">تسريحة خاصة</span><span data-lang="en">Special Hairstyle</span></p><span class="font-serif text-sm">115 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">تسريحة ناعمة</span><span data-lang="en">Soft Hairstyle</span></p><span class="font-serif text-sm">58 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">سشوار يبدأ من</span><span data-lang="en">Blow Dry starts from</span></p><span class="font-serif text-sm">36 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">فير أو ليس يبدأ من</span><span data-lang="en">Hair Straightening / Flat Iron starts from</span></p><span class="font-serif text-sm">69 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">سشوار مع فير أو ليس يبدأ من</span><span data-lang="en">Blow Dry + Hair Straightening starts from</span></p><span class="font-serif text-sm">115 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">قص أولادي</span><span data-lang="en">Boy's Haircut</span></p><span class="font-serif text-sm">58 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">قص عادي</span><span data-lang="en">Regular Haircut</span></p><span class="font-serif text-sm">35 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">قص أطراف</span><span data-lang="en">Split Ends Cut</span></p><span class="font-serif text-sm">23 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">قص غرة</span><span data-lang="en">Fringe Cut</span></p><span class="font-serif text-sm">35 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">قص أطفال</span><span data-lang="en">Kids' Haircut</span></p><span class="font-serif text-sm">115 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">جلسة علاج تقصف + سشوار</span><span data-lang="en">Split Ends Treatment + Blow Dry</span></p><span class="font-serif text-sm">115 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">جلسة تنظيف فروة الرأس</span><span data-lang="en">Scalp Cleansing Session</span></p><span class="font-serif text-sm">115 SAR</span></div>
+                    </div>
+                </div>
+
+                <!-- Category 4: Hair Dye Section -->
+                <div class="space-y-6">
+                    <h3 class="font-serif text-xl border-b border-beige pb-2 text-goldAccent">
+                        <span data-lang="ar">قسم صبغات الشعر</span>
+                        <span data-lang="en">Hair Coloring Atelier</span>
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">خصل شعر تبدأ من</span><span data-lang="en">Highlights starts from</span></p><span class="font-serif text-sm">230 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">صبغة لون فاتح تبدأ من</span><span data-lang="en">Light Color Dye starts from</span></p><span class="font-serif text-sm">200 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">صبغة خصل لونين تبدأ من</span><span data-lang="en">Two-Tone Highlights Dye starts from</span></p><span class="font-serif text-sm">200 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">صبغة لون غامق تبدأ من</span><span data-lang="en">Dark Color Dye starts from</span></p><span class="font-serif text-sm">173 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">صبغة جذور تبدأ من</span><span data-lang="en">Roots Coloring starts from</span></p><span class="font-serif text-sm">115 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">رنساج للشعر</span><span data-lang="en">Hair Rinsing</span></p><span class="font-serif text-sm">115 SAR</span></div>
+                        <div class="flex justify-between items-baseline"><p><span data-lang="ar">تشقير شعر وحواجب</span><span data-lang="en">Hair and Eyebrow Bleaching</span></p><span class="font-serif text-sm">46 SAR</span></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. MAKEUP SECTION & VIDEO EMBED -->
+    <section class="py-24 px-6 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Side Menu details -->
+        <div class="lg:col-span-5 space-y-6">
+            <h3 class="font-serif text-3xl text-luxuryBrown border-b border-beige pb-3">
+                <span data-lang="ar">قسم المكياج</span>
+                <span data-lang="en">Makeup Mastery</span>
+            </h3>
+            <div class="space-y-4">
+                <div class="flex justify-between items-baseline"><p class="text-lg"><span data-lang="ar">مكياج خاص</span><span data-lang="en">Special Occasion Makeup</span></p><span class="font-serif text-lg font-medium">115 SAR</span></div>
+                <div class="flex justify-between items-baseline"><p class="text-lg"><span data-lang="ar">مكياج ناعم</span><span data-lang="en">Soft / Minimalist Makeup</span></p><span class="font-serif text-lg font-medium">58 SAR</span></div>
+            </div>
+            
+            <div class="pt-8 border-t border-beige/40 mt-8">
+                <h3 class="font-serif text-2xl text-luxuryBrown border-b border-beige pb-3">
+                    <span data-lang="ar">قسم الرموش</span>
+                    <span data-lang="en">Eyelash Artistry</span>
+                </h3>
+                <div class="space-y-4 pt-2">
+                    <div class="flex justify-between items-baseline"><p><span data-lang="ar">تركيب رموش فقط</span><span data-lang="en">Eyelash Extension Only</span></p><span class="font-serif text-sm">23 SAR</span></div>
+                    <div class="flex justify-between items-baseline"><p><span data-lang="ar">رموش مع تركيب تبدأ من</span><span data-lang="en">Eyelashes + Installation starting from</span></p><span class="font-serif text-sm">58 SAR</span></div>
+                    <div class="flex justify-between items-baseline"><p><span data-lang="ar">تركيب رموش شهرية تبدأ من</span><span data-lang="en">Monthly Eyelash Extension starting from</span></p><span class="font-serif text-sm">158 SAR</span></div>
+                    <div class="flex justify-between items-baseline"><p><span data-lang="ar">خدمة رموش أسبوعية تبدأ من</span><span data-lang="en">Weekly Eyelash Service starting from</span></p><span class="font-serif text-sm">85 SAR</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side Video container showcase -->
+        <div class="lg:col-span-7 bg-white p-4 border border-beige/60 shadow-lg">
+            <p class="text-xs uppercase tracking-widest text-goldAccent mb-3 font-semibold">
+                <span data-lang="ar">عرض التحول السينمائي</span>
+                <span data-lang="en">HD Transformation Showcase</span>
+            </p>
+            <div class="relative aspect-[9/16] max-h-[600px] mx-auto bg-luxuryBrown overflow-hidden">
+                <video class="w-full h-full object-cover" controls preload="metadata" poster="IMG_9225.jpeg">
+                    <source src="286E8D1C-D1AC-47F8-80A3-43A18868A579.mov" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. TESTIMONIALS SECTION -->
+    <section id="testimonials" class="py-24 bg-cream border-t border-beige/30 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="text-xs uppercase tracking-[0.2em] text-goldAccent font-semibold block mb-3">
+                <span data-lang="ar">رأي عميلاتنا</span>
+                <span data-lang="en">Client Testimonials</span>
+            </span>
+            <h2 class="font-serif text-3xl md:text-5xl text-luxuryBrown mb-12">
+                <span data-lang="ar">أصداء التميز</span>
+                <span data-lang="en">Stories of Beauty</span>
+            </h2>
+
+            <!-- Elegant review container block with interactive controls -->
+            <div class="bg-white border border-beige/40 p-8 md:p-12 shadow-sm relative min-h-[250px] flex flex-col justify-between">
+                <div class="text-goldAccent text-3xl mb-4"><i class="fa-solid fa-quote-right"></i></div>
+                
+                <!-- Testimonial Slides Container -->
+                <div id="testimonialContainer">
+                    <!-- Slide 1 -->
+                    <div class="testimonial-slide space-y-4">
+                        <p class="italic text-base md:text-lg text-luxuryBrown/90 leading-relaxed font-serif">
+                            "الفنّانة عبير ما شاء الله تبارك الله، شغلها في الميكب يجنن! نظافة ودقّة وذوق عالي، والمكياج خفيف ومرتب ويبين بشكل طبيعي وجميل جدًا. كمان الموظفة كانت في قمة الذوق والتعاون، لطيفة جدًا وتخلي التجربة مريحة من أول ما تدخلين. بصراحة شغلها يشرح الصدر، وإن شاء الله ما أختار غيرها المرات الجاية. الله يعطيها العافيه 😍🌹♥️"
+                        </p>
+                        <h4 class="font-sans font-semibold text-xs uppercase tracking-widest text-goldAccent pt-4">— basmah abdullah</h4>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="testimonial-slide space-y-4 hidden">
+                        <p class="italic text-base md:text-lg text-luxuryBrown/90 leading-relaxed font-serif">
+                            "ما شاء الله يا أفراح 😍 شغلك يجنن بكل معنى الكلمة! لمستك بالمكياج فخمة مرة والمكياج طالع ناعم ومرتب بشكل يجنن، تسلم يدينك. ما شاء الله تبارك الرحمن ✨ شغل يخطف القلب، كل تفصيلة أحلى من الثانية مبدعة بمعنى الكلمة ميك أب يهبل ويبرز الجمال بشكل راقي."
+                        </p>
+                        <h4 class="font-sans font-semibold text-xs uppercase tracking-widest text-goldAccent pt-4">— Adf Qaz</h4>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="testimonial-slide space-y-4 hidden">
+                        <p class="italic text-base md:text-lg text-luxuryBrown/90 leading-relaxed font-serif">
+                            "يا أفراح شغلك مره فخم 👌 واضح الاحتراف ولمستك مميزة مرة. ما شاء الله عليك يا أفراح 🤍 شغل نظيف وناعم ويجنن، الله يزيدك من فضله. إيش هالإبداع يا أفراح 😍 المكياج طالع كأنه فلتر! مره جميل ويبرز ملامح الوجه بطريقة جداً فخمة وراقية."
+                        </p>
+                        <h4 class="font-sans font-semibold text-xs uppercase tracking-widest text-goldAccent pt-4">— عبير أحمد</h4>
+                    </div>
+                </div>
+
+                <!-- Slide Control Arrows -->
+                <div class="flex justify-center space-x-6 space-x-reverse pt-8">
+                    <button onclick="prevSlide()" class="w-10 h-10 border border-beige flex items-center justify-center text-luxuryBrown hover:bg-luxuryBrown hover:text-white transition-colors"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                    <button onclick="nextSlide()" class="w-10 h-10 border border-beige flex items-center justify-center text-luxuryBrown hover:bg-luxuryBrown hover:text-white transition-colors"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                </div>
+            </div>
+
+            <!-- Small Stylized CTA Below Reviews -->
+            <div class="mt-12">
+                <a href="https://wa.me/966564330019" target="_blank" class="inline-block font-serif text-xs tracking-[0.2em] uppercase border-b border-luxuryBrown text-luxuryBrown pb-1 hover:text-goldAccent hover:border-goldAccent transition-all duration-300">
+                    <span data-lang="ar">احجزي مكانكِ الخاص الآن</span>
+                    <span data-lang="en">BOOK YOUR APPOINTMENT</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. CONTACT & FOOTER SECTION -->
+    <footer id="contact" class="bg-luxuryBrown text-cream pt-24 pb-8 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 border-b border-beige/20 pb-16">
+            
+            <!-- Exterior View Image Column -->
+            <div class="lg:col-span-4 space-y-4">
+                <p class="text-xs uppercase text-goldAccent tracking-widest font-semibold">
+                    <span data-lang="ar">موقعنا الفاخر</span>
+                    <span data-lang="en">Our Salon Atelier</span>
+                </p>
+                <div class="border border-beige/20 p-2 bg-cream/5 aspect-[4/3] overflow-hidden">
+                    <!-- Placeholder logic for Salon Exterior Image URL provided in prompt -->
+                    <img src="IMG_9225.jpeg" alt="Salon Exterior View" class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <!-- Central Content Information Details -->
+            <div class="lg:col-span-4 space-y-6">
+                <h2 class="font-serif text-3xl text-white">
+                    <span data-lang="ar">تواصل معنا</span>
+                    <span data-lang="en">Connect With Us</span>
+                </h2>
+                <div class="w-12 h-[1px] bg-goldAccent"></div>
+                
+                <ul class="space-y-4 font-light text-sm">
+                    <li class="flex items-center space-x-3 space-x-reverse text-beige">
+                        <i class="fa-solid fa-clock text-xs"></i>
+                        <span><span data-lang="ar">يوميًا: 2:00 مساءً – 10:00 مساءً</span><span data-lang="en">Daily: 2:00 PM – 10:00 PM</span></span>
+                    </li>
+                    <li class="flex items-center space-x-3 space-x-reverse text-beige">
+                        <i class="fa-solid fa-location-dot text-xs"></i>
+                        <span><span data-lang="ar">المملكة العربية السعودية</span><span data-lang="en">Kingdom of Saudi Arabia</span></span>
+                    </li>
+                </ul>
+
+                <!-- Prominent stylized Whatsapp Contact Mechanism -->
+                <div class="pt-4">
+                    <a href="https://wa.me/966564330019" target="_blank" class="inline-flex items-center space-x-3 space-x-reverse bg-transparent border border-goldAccent text-goldAccent hover:bg-goldAccent hover:text-luxuryBrown transition-all duration-300 px-6 py-3 font-serif text-sm tracking-wide">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>+966 56 433 0019</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Embedded Responsive Google Map Layout -->
+            <div class="lg:col-span-4 w-full h-64 lg:h-full min-h-[250px] border border-beige/20">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14511.455648572111!2d46.67529!3d24.71355!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f032333333333%3A0x3333333333333333!2sSalon!5e0!3m2!1sen!2ssa!4v1700000000000!5m2!1sen!2ssa" class="w-full h-full border-0 grayscale opacity-80 contrast-125" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+        </div>
+
+        <!-- Clean Luxury Footer Copyright Notice -->
+        <div class="max-w-7xl mx-auto pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-beige/60 space-y-4 md:space-y-0 font-light font-sans tracking-widest">
+            <p>&copy; 2026 لمسة زمانك. ALL RIGHTS RESERVED.</p>
+            <div class="flex space-x-6 space-x-reverse">
+                <a href="#home" class="hover:text-goldAccent transition-colors"><span data-lang="ar">العودة للأعلى</span><span data-lang="en">BACK TO TOP</span></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE ENGINE JAVASCRIPT FUNCTIONS -->
+    <script>
+        // Language Toggle System Logic
+        function toggleLanguage() {
+            const body = document.body;
+            if (body.classList.contains('lang-ar')) {
+                body.classList.remove('lang-ar');
+                body.classList.add('lang-en');
+                body.dir = 'ltr';
+            } else {
+                body.classList.remove('lang-en');
+                body.classList.add('lang-ar');
+                body.dir = 'rtl';
+            }
+        }
+
+        // Mobile Hamburger Drawer Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Testimonial Slider Navigation Controller Logic
+        let currentSlideIdx = 0;
+        const slides = document.querySelectorAll('.testimonial-slide');
+
+        function showSlide(index) {
+            slides.forEach((slide, idx) => {
+                if (idx === index) {
+                    slide.classList.remove('hidden');
+                } else {
+                    slide.classList.add('hidden');
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentSlideIdx = (currentSlideIdx + 1) % slides.length;
+            showSlide(currentSlideIdx);
+        }
+
+        function prevSlide() {
+            currentSlideIdx = (currentSlideIdx - 1 + slides.length) % slides.length;
+            showSlide(currentSlideIdx);
+        }
+    </script>
+</body>
+</html>
